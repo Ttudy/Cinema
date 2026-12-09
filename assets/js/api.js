@@ -9,3 +9,8 @@ export async function searchMovies(recherche, page = 1) {
         const response = await getJSON(`https://www.omdbapi.com/?s=${search}&apikey=${apikey}&page=${page}&type=movie`);
         return response
 }
+
+export async function getMovie(id){
+    const response = await getJSON(`https://www.omdbapi.com/?i=${id}&apikey=${apikey}&plot=full`);
+    return response
+}
