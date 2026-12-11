@@ -24,6 +24,7 @@ async function affichage(response){
 
     if (infos.Search) {
         for (let film in infos.Search) {
+            let conteneur = document.createElement("div")
             let titre = document.createElement("h2")
             titre.textContent = infos.Search[film].Title
             let poster = document.createElement("img")
@@ -33,14 +34,13 @@ async function affichage(response){
                 poster.src = infos.Search[film].Poster
 
             const lien = document.createElement("a")
-            lien.textContent = "en savoir plus"
+            lien.textContent = "En savoir plus"
             lien.href = "movie.html"
             lien.addEventListener("click", () => {
                 sessionStorage.setItem("id", infos.Search[film].imdbID)
             })
-            films.appendChild(titre)
-            films.appendChild(poster)
-            films.appendChild(lien)
+            conteneur.append(titre, poster, lien)
+            films.appendChild(conteneur)
         }
     }
 }

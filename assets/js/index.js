@@ -1,6 +1,7 @@
 import {getMovie} from "./api.js";
 import {searchMovies} from "./api.js";
 
+const sectionFilm = document.getElementById("films");
 let page = 1
 const boutonRecherche = document.getElementById("recherche2024")
 
@@ -33,6 +34,7 @@ const films = [
 ];
 
 function afficherFilm(film, id){
+    let conteneur = document.createElement("div")
     const titre = document.createElement("h2");
     titre.textContent = film.Title;
 
@@ -40,12 +42,13 @@ function afficherFilm(film, id){
     poster.src = film.Poster;
 
     const lien = document.createElement("a")
-    lien.textContent = "en savoir plus"
+    lien.textContent = "En savoir plus"
     lien.href = "pages/movie.html"
     lien.addEventListener("click", () => {
         sessionStorage.setItem("id", id)
     })
-    document.body.append(titre, poster, lien);
+    conteneur.append(titre, poster, lien)
+    sectionFilm.appendChild(conteneur)
 }
 
 async function afficherTendances(){
@@ -63,9 +66,9 @@ afficherTendances()
 
 boutonRecherche.addEventListener("click", async () =>{
     try {
-        const data = await searchMovies(mot, page, 2024)
-        if (data.Search) {
-            for (const film of data.Search) {
+        const infosFilm = await searchMovies(mot, page, 2024)
+        if (infosFilm.Search) {
+            for (const film of infosFilm.Search) {
                 afficherFilm(film, film.imdbID)
             }
             page++
