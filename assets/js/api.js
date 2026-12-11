@@ -4,9 +4,13 @@ async function getJSON(url) {
     if (!response.ok) throw new Error("Erreur HTTP " + response.status);
     return response.json();
 }
-export async function searchMovies(recherche, page = 1) {
+export async function searchMovies(recherche, page = 1, annee = "") {
         let search = encodeURIComponent(recherche)
-        const response = await getJSON(`https://www.omdbapi.com/?s=${search}&apikey=${apikey}&page=${page}&type=movie`);
+        let url = `https://www.omdbapi.com/?s=${search}&apikey=${apikey}&page=${page}&type=movie`
+        if (annee){
+            url += `&y=${annee}`
+        }
+        const response = await getJSON(url);
         return response
 }
 
