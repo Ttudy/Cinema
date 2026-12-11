@@ -4,6 +4,7 @@ const input = document.getElementById("recherche");
 const boutonResultats = document.getElementById("resultats")
 let page = 1
 let numeroRequete = 0
+let timer
 async function recherche(page = 1) {
     numeroRequete ++
     const numero = numeroRequete
@@ -26,19 +27,28 @@ async function affichage(response){
             let titre = document.createElement("h2")
             titre.textContent = infos.Search[film].Title
             let poster = document.createElement("img")
-            poster.referrerPolicy = "no-referrer";
-            poster.src = infos.Search[film].Poster
-            let description = document.createElement("p")
-            description.textContent = infos.Search[film].Plot
+            poster.addEventListener("error", () => {
+                poster.src = "../assets/images/poster.png"
+            })
+                poster.src = infos.Search[film].Poster
+
+            const lien = document.createElement("a")
+            lien.textContent = "en savoir plus"
+            lien.href = "movie.html"
+            lien.addEventListener("click", () => {
+                sessionStorage.setItem("id", infos.Search[film].imdbID)
+            })
             films.appendChild(titre)
             films.appendChild(poster)
-            films.appendChild(description)
+            films.appendChild(lien)
         }
     }
 }
-input.addEventListener("keydown", () => {
-    setTimeout(() => {
-        let page = 1
+
+input.addEventListener("input", () => {
+    clearTimeout(timer)
+    timer = setTimeout(() => {
+        page = 1
         films.replaceChildren()
         recherche(page)
     }, 300)
