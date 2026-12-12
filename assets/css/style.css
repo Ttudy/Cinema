@@ -1,0 +1,82 @@
+nav{
+    font-size: 1.2em;
+    padding: 1em 2em;
+    display: flex;
+    gap: 1em;
+    justify-content: right;
+}
+
+main{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+main div{
+    width: 16em;
+    height: 100%;
+}
+
+section{
+    margin-top: 2.5em;
+    display: flex;
+    gap: 5em;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+h1{
+    font-size: 2.5em;
+    margin-bottom: 1em;
+}
+
+h2{
+    font-size: 1.2em;
+    margin-bottom: 0.5em;
+}
+
+input{
+    border-radius: 2em;
+    height: 3em;
+    width: 50em;
+    padding-left: 1em;
+}
+
+button{
+    border-radius: 2em;
+    margin: 5em 0;
+    width: 12em;
+    height: 3em;
+    background-color: #E5E5E5;
+    border: 0.1em solid;
+    cursor: pointer;
+}
+
+.fiche{
+    background-color: #ece4e4;
+}
+
+#ficheFilm{
+    background-color: white;
+    margin: 5em;
+    margin-top: 1em;
+    padding: 1em;
+    display: flex;
+}
+
+#ficheFilm div{
+    margin: 1em 2em;
+}
+
+#ficheFilm p{
+    padding: 1em 0;
+}
+
+img{
+    height: 100%;
+}
+
+.ficheIndisponible{
+    display: flex;
+    justify-content: center;
+}
