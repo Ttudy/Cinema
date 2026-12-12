@@ -16,7 +16,7 @@ async function recherche(page = 1) {
         }
         affichage(movies)
     } catch (error) {
-        console.error(error, "Une erreur est survenue, réessayez.");
+        films.textContent = "Impossible de charger les films, réessayez plus tard."
     }
 }
 async function affichage(response){

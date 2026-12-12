@@ -8,17 +8,15 @@ const boutonRecherche = document.getElementById("recherche2024")
 const mots = [
     "kingdom", "planet", "dragon", "mission", "legend",
     "return", "rise", "super", "ride", "war",
-    "king", "mad", "quiet", "twisters", "bad boys",
+    "king", "mad", "heart", "twisters", "bad boys",
     "universe", "empire", "galaxy", "knight", "hero",
     "night", "world", "dark", "last", "black",
     "love", "dead", "blood", "fire", "road",
     "summer", "secret", "ghost", "journey", "wild",
-    "lost", "home", "final", "shadow", "star",
+    "lost", "red", "final", "shadow", "hunter",
     "wolf", "storm", "island", "castle", "tiger",
     "vampire", "monster", "robot", "alien", "ocean",
 ];
-
-const mot = mots[Math.floor(Math.random() * mots.length)];
 
 const films = [
     "tt22084616",
@@ -40,6 +38,10 @@ function afficherFilm(film, id){
 
     const poster = document.createElement("img");
     poster.src = film.Poster;
+    poster.addEventListener("error", () => {
+        poster.src = "../assets/images/poster.png"
+    })
+    poster.src = film.Poster
 
     const lien = document.createElement("a")
     lien.textContent = "En savoir plus"
@@ -58,7 +60,7 @@ async function afficherTendances(){
             afficherFilm(film, id);
         }
     } catch(error){
-        console.log(error)
+        sectionFilm.textContent = "Impossible de charger les films, réessayez plus tard."
     }
 }
 
