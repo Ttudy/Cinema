@@ -16,5 +16,14 @@ export async function searchMovies(recherche, page = 1, annee = "") {
 
 export async function getMovie(id){
     const response = await getJSON(`https://www.omdbapi.com/?i=${id}&apikey=${apikey}&plot=full`);
+    await Unavailable(response)
     return response
+}
+
+async function Unavailable(response){
+    for (let info in response){
+        if (response[info] === "N/A"){
+            response[info] = "Information indisponible"
+        }
+    }
 }
