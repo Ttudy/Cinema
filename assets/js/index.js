@@ -31,6 +31,8 @@ const films = [
     "tt10676052",
 ];
 
+const mot = mots[Math.floor(Math.random() * mots.length)];
+
 function afficherFilm(film, id){
     let conteneur = document.createElement("div")
     const titre = document.createElement("h2");
