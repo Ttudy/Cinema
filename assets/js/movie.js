@@ -5,6 +5,7 @@ async function afficherFilm(){
     try{
         const film = await getMovie(id)
         if (film.Response === "False") {
+            fiche.classList.add("ficheIndisponible")
             fiche.textContent = "Aucun film trouvé"
         } else{
             const informations = document.createElement("div")
@@ -36,6 +37,7 @@ async function afficherFilm(){
         }
 
     } catch(error){
+        fiche.classList.add("ficheIndisponible")
         fiche.textContent = "Impossible de charger le film, réessayez plus tard."
     }
 }
